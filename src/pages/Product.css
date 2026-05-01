@@ -1,0 +1,96 @@
+.product-page { padding: 2rem 0; color: #222; }
+.btn-back { 
+  background: none; 
+  border: none; 
+  color: #007bff; 
+  cursor: pointer; 
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0;
+}
+.btn-back:hover { text-decoration: underline; }
+
+.product-content { 
+  display: flex; 
+  gap: 3rem; 
+  align-items: flex-start;
+  margin-bottom: 3rem;
+}
+
+.product-image-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.product-image-wrapper img { 
+  width: 100%; 
+  max-width: 400px; 
+  border-radius: 8px;
+  background: #f5f5f5;
+  padding: 1rem;
+}
+
+.product-info { flex: 1; }
+.product-info h1 { margin-bottom: 0.5rem; font-size: 1.8rem; }
+.price { font-size: 2rem; color: #007bff; font-weight: bold; margin: 1rem 0; }
+.stock { margin: 0.5rem 0; font-weight: 500; }
+.stock.in-stock { color: #28a745; }
+.stock.out-of-stock { color: #dc3545; }
+
+.product-meta { 
+  background: #f8f9fa; 
+  padding: 1rem; 
+  border-radius: 4px; 
+  margin: 1rem 0;
+}
+.product-meta p { margin: 0.3rem 0; }
+
+.description { line-height: 1.6; color: #444; margin: 1.5rem 0; }
+
+.actions { 
+  margin-top: 2rem; 
+  display: flex; 
+  gap: 1rem; 
+  align-items: center;
+  flex-wrap: wrap;
+}
+.actions label { display: flex; align-items: center; gap: 0.5rem; }
+.actions input { 
+  padding: 0.5rem; 
+  width: 70px; 
+  text-align: center; 
+  border: 1px solid #ddd; 
+  border-radius: 4px;
+  font-size: 1rem;
+}
+.actions input:disabled { background: #eee; }
+.actions .btn { padding: 0.75rem 2rem; font-size: 1.1rem; }
+.actions .btn:disabled { background: #ccc; cursor: not-allowed; }
+
+/* Отзывы */
+.reviews-section { border-top: 1px solid #eee; padding-top: 2rem; }
+.reviews-section h2 { margin-bottom: 1rem; }
+.no-reviews { color: #666; font-style: italic; }
+
+.review-card { 
+  background: white; 
+  border: 1px solid #eee; 
+  border-radius: 8px; 
+  padding: 1rem; 
+  margin-bottom: 1rem;
+}
+.review-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.rating { color: #ffc107; font-size: 1.2rem; }
+.review-text { color: #444; line-height: 1.5; }
+
+@media (max-width: 768px) {
+  .product-content { flex-direction: column; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .actions input { width: 100%; }
+  .actions .btn { width: 100%; }
+}
