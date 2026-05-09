@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchProducts } from './store/productsSlice';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -11,17 +13,13 @@ import Success from './pages/Success';
 import './App.css';
 
 function App() {
-  const [cartCount, setCartCount] = useState(0);
+  const dispatch = useDispatch();
+  const cart = useSelector(state => state.cart);
+  const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   useEffect(() => {
-    const updateCount = () => {
-      const cart = JSON.parse(localStorage.getItem('cart')) || [];
-      setCartCount(cart.reduce((sum, item) => sum + item.qty, 0));
-    };
-    updateCount();
-    const handler = setInterval(updateCount, 500);
-    return () => clearInterval(handler);
-  }, []);
+    dispatch(fetchProducts());
+  }, [dispatch]);
 
   return (
     <BrowserRouter>

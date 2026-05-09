@@ -1,20 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { removeFromCart } from '../store/cartSlice';
 import './Cart.css';
 
 export default function Cart() {
-  const [cart, setCart] = useState([]);
-
-  useEffect(() => {
-    setCart(JSON.parse(localStorage.getItem('cart')) || []);
-  }, []);
-
-  const removeItem = (id) => {
-    const newCart = cart.filter(item => item.id !== id);
-    localStorage.setItem('cart', JSON.stringify(newCart));
-    setCart(newCart);
-  };
-
+  const cart = useSelector(state => state.cart);
+  const dispatch = useDispatch();
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   if (cart.length === 0) {
@@ -32,14 +23,14 @@ export default function Cart() {
       <div className="cart-items">
         {cart.map(item => (
           <div key={item.id} className="cart-item">
-            <img src={item.image} alt={item.name} className="cart-img" />
+            <img src={item.image_url || 'https://via.placeholder.com/80'} alt={item.name} className="cart-img" />
             <div className="cart-details">
               <h3>{item.name}</h3>
               <p>{item.price} ₽ × {item.qty}</p>
             </div>
             <div className="cart-actions">
               <span className="cart-total">{item.price * item.qty} ₽</span>
-              <button onClick={() => removeItem(item.id)} className="btn-remove">Удалить</button>
+              <button onClick={() => dispatch(removeFromCart(item.id))} className="btn-remove">Удалить</button>
             </div>
           </div>
         ))}

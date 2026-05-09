@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import ProductCard from '../components/ProductCard';
-import { products } from '../data/mockData';
 import './Home.css';
 
 export default function Home() {
-  const popularProducts = products.slice(0, 4);
+  const { items: products, status } = useSelector(state => state.products);
+  const popularProducts = status === 'succeeded' ? products.slice(0, 4) : [];
 
   return (
     <div className="home">
@@ -19,6 +20,7 @@ export default function Home() {
       <section className="popular-section">
         <div className="container">
           <h2>Популярные товары</h2>
+          {status === 'loading' && <p style={{textAlign:'center'}}>Загрузка...</p>}
           <div className="products-grid">
             {popularProducts.map(product => (
               <ProductCard key={product.id} product={product} />
